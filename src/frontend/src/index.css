@@ -1,0 +1,209 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: Fraunces;
+    --font-body: Lora;
+    --font-mono: JetBrainsMono;
+    --radius: 0.5rem;
+
+    --background: 0.975 0.01 55;
+    --foreground: 0.25 0.02 38;
+    --card: 1.0 0.01 55;
+    --card-foreground: 0.25 0.02 38;
+    --popover: 1.0 0.01 55;
+    --popover-foreground: 0.25 0.02 38;
+
+    --primary: 0.55 0.18 35;
+    --primary-foreground: 0.98 0.01 55;
+
+    --secondary: 0.92 0.03 48;
+    --secondary-foreground: 0.3 0.02 38;
+    --muted: 0.9 0.02 45;
+    --muted-foreground: 0.55 0.01 38;
+
+    --accent: 0.58 0.22 45;
+    --accent-foreground: 0.98 0.01 55;
+
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 0.98 0 0;
+
+    --border: 0.88 0.02 48;
+    --input: 0.92 0.03 48;
+    --ring: 0.58 0.22 45;
+
+    --chart-1: 0.58 0.22 45;
+    --chart-2: 0.65 0.15 258;
+    --chart-3: 0.72 0.12 145;
+    --chart-4: 0.75 0.18 65;
+    --chart-5: 0.68 0.14 30;
+
+    --sidebar: 0.98 0.01 55;
+    --sidebar-foreground: 0.25 0.02 38;
+    --sidebar-primary: 0.58 0.22 45;
+    --sidebar-primary-foreground: 0.98 0.01 55;
+    --sidebar-accent: 0.9 0.02 45;
+    --sidebar-accent-foreground: 0.3 0.02 38;
+    --sidebar-border: 0.88 0.02 48;
+    --sidebar-ring: 0.58 0.22 45;
+  }
+
+  .dark {
+    --background: 0.18 0.01 38;
+    --foreground: 0.92 0.02 55;
+    --card: 0.22 0.01 38;
+    --card-foreground: 0.92 0.02 55;
+    --popover: 0.26 0.01 38;
+    --popover-foreground: 0.92 0.02 55;
+
+    --primary: 0.72 0.18 45;
+    --primary-foreground: 0.18 0.01 38;
+
+    --secondary: 0.28 0.02 45;
+    --secondary-foreground: 0.82 0.03 55;
+    --muted: 0.26 0.01 38;
+    --muted-foreground: 0.62 0.02 48;
+
+    --accent: 0.7 0.2 45;
+    --accent-foreground: 0.18 0.01 38;
+
+    --destructive: 0.65 0.19 22;
+    --destructive-foreground: 0.145 0 0;
+
+    --border: 0.32 0.01 38;
+    --input: 0.32 0.01 38;
+    --ring: 0.7 0.2 45;
+
+    --chart-1: 0.7 0.2 45;
+    --chart-2: 0.72 0.18 260;
+    --chart-3: 0.78 0.14 150;
+    --chart-4: 0.68 0.2 70;
+    --chart-5: 0.72 0.16 35;
+
+    --sidebar: 0.22 0.01 38;
+    --sidebar-foreground: 0.92 0.02 55;
+    --sidebar-primary: 0.7 0.2 45;
+    --sidebar-primary-foreground: 0.18 0.01 38;
+    --sidebar-accent: 0.28 0.02 45;
+    --sidebar-accent-foreground: 0.82 0.03 55;
+    --sidebar-border: 0.32 0.01 38;
+    --sidebar-ring: 0.7 0.2 45;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+}
+
+@font-face {
+  font-family: Fraunces;
+  src: url(/assets/fonts/Fraunces.woff2) format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Lora;
+  src: url(/assets/fonts/Lora.woff2) format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: JetBrainsMono;
+  src: url(/assets/fonts/JetBrainsMono.woff2) format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@layer utilities {
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .shadow-gallery {
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07), 0 1px 3px rgba(0, 0, 0, 0.06);
+  }
+
+  .shadow-gallery-lg {
+    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1), 0 4px 6px rgba(0, 0, 0, 0.05);
+  }
+
+  .shadow-subtle {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+  }
+
+  .font-display {
+    font-family: var(--font-display), Georgia, serif;
+  }
+
+  .font-body {
+    font-family: var(--font-body), Georgia, serif;
+  }
+
+  .font-mono {
+    font-family: var(--font-mono), monospace;
+  }
+
+  .hero-overlay {
+    background: linear-gradient(
+      to bottom right,
+      oklch(0.2 0.03 35 / 0.75),
+      oklch(0.25 0.05 28 / 0.55)
+    );
+  }
+
+  .section-divider {
+    background: repeating-linear-gradient(
+      90deg,
+      oklch(0.58 0.18 35 / 0.4) 0px,
+      oklch(0.58 0.18 35 / 0.4) 8px,
+      transparent 8px,
+      transparent 16px
+    );
+    height: 2px;
+  }
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  .animate-fade-up {
+    animation: fade-up 0.6s ease-out forwards;
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.5s ease-out forwards;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-fade-up,
+    .animate-fade-in {
+      animation: none;
+    }
+    .transition-smooth {
+      transition: none;
+    }
+  }
+}

@@ -1,0 +1,17 @@
+type SubmitResult = 
+ variant {
+   err: text;
+   ok: text;
+ };
+type ContactSubmission = 
+ record {
+   email: text;
+   id: nat;
+   message: text;
+   name: text;
+   timestamp: int;
+ };
+service : {
+  listContacts: () -> (vec ContactSubmission) query;
+  submitContact: (name: text, email: text, message: text) -> (SubmitResult);
+}
